@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Budget Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="money-fall-container" id="money-fall-container"></div> <!-- Money fall container -->
+    <div class="container">
+        <h1>💸 Budget Tracker 💸</h1>
+        <!-- Total Budget Input Section -->
+        <div id="budget-form">
+            <input type="number" id="total-budget" placeholder="Enter Total Budget (₹)" required>
+            <button onclick="setTotalBudget()">Set Budget</button>
+        </div>
+        <!-- Budget Limit Section -->
+        <div id="budget-limit-form">
+            <input type="number" id="budget-limit" placeholder="Enter Minimum Balance (₹)" required>
+            <button onclick="setBudgetLimit()">Set Limit</button>
+        </div>
+        <!-- Balance Display Section -->
+        <div id="balance-container">
+            <p>Total Budget: ₹<span id="total">0.00</span></p>
+            <p>Current Balance: ₹<span id="balance">0.00</span></p>
+        </div>
+        <!-- Transaction Input Form with Type Selector -->
+        <div id="transaction-form">
+            <input type="text" id="description" placeholder="Enter Description" required>
+            <input type="number" id="amount" placeholder="Enter Amount (₹)" required>
+            <select id="transaction-type">
+                <option value="credit">Credit (Income)</option>
+                <option value="debit">Debit (Expense)</option>
+            </select>
+            <button onclick="addTransaction()">Add Transaction</button>
+        </div>
+        <!-- Transaction History Display -->
+        <div id="transaction-list">
+            <h2>Transaction History</h2>
+            <ul id="transactions"></ul>
+        </div>
+        <!-- Warning Message -->
+        <div id="warning-message" class="hidden">
+            <span>⚠️ Your balance is below the minimum limit! ⚠️</span>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
